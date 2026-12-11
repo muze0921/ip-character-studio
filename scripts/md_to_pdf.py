@@ -60,17 +60,20 @@ def inline(text):
 
 def build(md_path, out_path, title, font):
     styles = {
-        "h1": ParagraphStyle("h1", fontName=font, fontSize=20, leading=28, spaceAfter=6),
+        "h1": ParagraphStyle("h1", fontName=font, fontSize=20, leading=28,
+                             spaceAfter=6, wordWrap="CJK"),
         "h2": ParagraphStyle("h2", fontName=font, fontSize=14, leading=20,
-                             spaceBefore=12, spaceAfter=6, textColor=colors.HexColor("#A93B2E")),
+                             spaceBefore=12, spaceAfter=6, wordWrap="CJK",
+                             textColor=colors.HexColor("#A93B2E")),
         "h3": ParagraphStyle("h3", fontName=font, fontSize=12, leading=18,
-                             spaceBefore=8, spaceAfter=4),
-        "body": ParagraphStyle("body", fontName=font, fontSize=10.5, leading=17, spaceAfter=5),
+                             spaceBefore=8, spaceAfter=4, wordWrap="CJK"),
+        "body": ParagraphStyle("body", fontName=font, fontSize=10.5, leading=17,
+                               spaceAfter=5, wordWrap="CJK"),
         "quote": ParagraphStyle("quote", fontName=font, fontSize=10.5, leading=18,
                                 leftIndent=8, textColor=colors.HexColor("#444444"),
-                                spaceBefore=4, spaceAfter=4),
-        "cell": ParagraphStyle("cell", fontName=font, fontSize=9, leading=13),
-        "code": ParagraphStyle("code", fontName=font, fontSize=8.5, leading=13),
+                                wordWrap="CJK", spaceBefore=4, spaceAfter=4),
+        "cell": ParagraphStyle("cell", fontName=font, fontSize=9, leading=13, wordWrap="CJK"),
+        "code": ParagraphStyle("code", fontName=font, fontSize=8.5, leading=13, wordWrap="CJK"),
     }
 
     story = []
