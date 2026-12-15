@@ -10,6 +10,8 @@
 
 用法:
     python3 pack_delivery.py --dir ./鹿岑_IP资产包 --name 鹿岑_IP资产包
+    # 续做增量包（不建 01/02/03 标准目录，只打现有内容）
+    python3 pack_delivery.py --dir ./鹿岑_增量_20261215 --name 鹿岑_增量_20261215 --incremental
 
 输出: 同级目录下的 <name>.zip，内含上述结构与设定卡 PDF。
 """
@@ -59,13 +61,16 @@ def main():
     ap.add_argument("--dir", dest="workdir", required=True, help="待打包的工作目录")
     ap.add_argument("--name", dest="name", required=True, help="交付包名（不含扩展名）")
     ap.add_argument("--no-pdf", action="store_true", help="跳过 PDF 生成")
+    ap.add_argument("--incremental", action="store_true",
+                    help="增量包模式：不创建 01/02/03 标准目录")
     args = ap.parse_args()
 
     root = Path(args.workdir)
     if not root.is_dir():
         sys.exit(f"目录不存在: {root}")
 
-    ensure_dirs(root)
+    if not args.incremental:
+        ensure_dirs(root)
     if not args.no_pdf:
         make_pdf(root)
 
@@ -83,7 +88,8 @@ def main():
             zf.write(f, f.relative_to(root))
     archive = str(zip_path)
     size_mb = Path(archive).stat().st_size / 1024 / 1024
-    print(f"已打包: {archive}（{imgs} 张图，{size_mb:.1f} MB）")
+    tag = "增量包" if args.incremental else "交付包"
+    print(f"已打包{tag}: {archive}（{imgs} 张图，{size_mb:.1f} MB）")
 
 
 if __name__ == "__main__":
